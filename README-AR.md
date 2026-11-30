@@ -44,3 +44,8 @@ Settings ← Pages ← Custom domain ← اكتب نطاقك واتبع تعلي
 - الاسم البرمجي للتطبيق com.makinaa.game (يمكن تغييره في capacitor.config.json).
 - اللعب المتعدد على الإنترنت يحتاج اتصالاً؛ اللعب ضد البوتات يعمل دون إنترنت.
 - يجب استبدال بريد التواصل في أسفل الموقع وصفحة privacy.html.
+
+## تحديث: الاتجاه، الأداء، مقدمة «Developed by zayd»
+- ارفع الملفات المعدّلة بنفس أسمائها (Add file ← Upload files): game.html, index.html, package.json, play-manifest.webmanifest, play-sw.js.
+- افتح .github/workflows/build.yml واستبدل محتواه بمحتوى build.yml.txt ثم Commit.
+- بعد انتهاء البناء ثبّت الـ APK الجديد فوق القديم (أو احذف القديم إن رفض التحديث).

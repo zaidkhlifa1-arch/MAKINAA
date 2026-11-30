@@ -2,7 +2,7 @@
   "name": "makinaa-app",
   "version": "1.0.0",
   "private": true,
-  "description": "MAKINAA – mobile app wrapper (Capacitor)",
+  "description": "MAKINAA \u2013 mobile app wrapper (Capacitor)",
   "scripts": {
     "assets": "capacitor-assets generate --iconBackgroundColor '#0b0612' --splashBackgroundColor '#0b0612'",
     "sync": "cap sync",
@@ -17,7 +17,9 @@
     "@capacitor/core": "^7.0.0",
     "@capacitor/ios": "^7.0.0",
     "@capacitor/splash-screen": "^7.0.0",
-    "@capacitor/status-bar": "^7.0.0"
+    "@capacitor/status-bar": "^7.0.0",
+    "@capacitor-community/text-to-speech": "^6.0.0",
+    "@capacitor/screen-orientation": "^7.0.0"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
