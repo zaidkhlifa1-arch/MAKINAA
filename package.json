@@ -1,0 +1,26 @@
+{
+  "name": "makinaa-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MAKINAA – mobile app wrapper (Capacitor)",
+  "scripts": {
+    "assets": "capacitor-assets generate --iconBackgroundColor '#0b0612' --splashBackgroundColor '#0b0612'",
+    "sync": "cap sync",
+    "apk": "cd android && ./gradlew assembleDebug",
+    "apk:release": "cd android && ./gradlew assembleRelease",
+    "aab": "cd android && ./gradlew bundleRelease",
+    "open:android": "cap open android",
+    "open:ios": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@capacitor/splash-screen": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0"
+  }
+}

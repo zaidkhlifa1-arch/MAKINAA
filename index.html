@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MAKINAA — Trust no one. Survive the table.</title>
+<meta name="description" content="MAKINAA is a medieval strategy and bluffing game: hidden roles, bold claims, money and betrayal. Play against bots or friends. Download for Android.">
+<meta name="theme-color" content="#0b0612">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="MAKINAA — Trust no one. Survive the table.">
+<meta property="og:description" content="A medieval strategy, bluffing and survival game."><meta property="og:image" content="og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0612;--bg2:#150b22;--gold:#d8b46a;--gold2:#f3dc9b;--vio:#6b3fa0;--tx:#e9e1f2;--mut:#a79bb8}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:400 1rem/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.brand{font-family:Cinzel,Georgia,serif;letter-spacing:.04em}
+a{color:inherit;text-decoration:none}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(.8rem + env(safe-area-inset-top)) 5vw .8rem;background:linear-gradient(#0b0612ee,#0b061200)}
+.brand{font-weight:800;color:var(--gold);font-size:1.3rem;display:flex;gap:.6rem;align-items:center}.brand img{width:34px;height:34px;border-radius:8px}
+nav a{margin-left:1.4rem;color:var(--mut);font-size:.9rem}nav a:hover{color:var(--gold2)}
+@media(max-width:640px){nav a:not(.cta){display:none}}
+.btn{display:inline-block;padding:.95rem 2rem;border-radius:999px;font-weight:600;letter-spacing:.05em;border:1px solid var(--gold);transition:.25s;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#a67c2e);color:#1a0f05;box-shadow:0 0 30px #d8b46a40}
+.btn.gold:hover{transform:translateY(-2px);box-shadow:0 0 48px #d8b46a80}
+.btn.ghost{color:var(--gold2);background:#0006}.btn.ghost:hover{background:#d8b46a22}
+.btn[aria-disabled=true]{opacity:.55;pointer-events:none;filter:grayscale(.5)}
+.hero{min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:3rem;padding:7rem 6vw 4rem;
+background:radial-gradient(ellipse at 75% 40%,#4a1f7a55,transparent 60%),radial-gradient(ellipse at 20% 100%,#d8b46a14,transparent 50%)}
+.hero h1{font-size:clamp(3rem,9vw,6.5rem);line-height:1;background:linear-gradient(#fff3c4,var(--gold) 60%,#8a6322);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px #d8b46a30)}
+.slogan{font-family:Cinzel,serif;color:var(--gold2);font-size:clamp(1.05rem,2.4vw,1.5rem);margin:1.2rem 0 .8rem}
+.hero p.lead{color:var(--mut);max-width:34rem;margin-bottom:2rem}.hero .row{display:flex;gap:1rem;flex-wrap:wrap}
+.art{position:relative;justify-self:center;width:min(480px,86vw)}
+.art img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:22px;display:block;border:1px solid #d8b46a66;box-shadow:0 30px 90px #000,0 0 90px #6b3fa066;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(.4deg)}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center;padding-top:6rem}.hero p.lead{margin-inline:auto}.hero .row{justify-content:center}.art{order:-1;width:min(300px,70vw)}}
+section{padding:6rem 6vw;max-width:1200px;margin:auto}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);color:var(--gold);text-align:center;margin-bottom:.8rem}
+.sub{color:var(--mut);text-align:center;max-width:40rem;margin:0 auto 3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
+.card{background:linear-gradient(160deg,#1c1030,#120a1c);border:1px solid #d8b46a33;border-radius:18px;padding:1.6rem;transition:.3s}
+.card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 12px 40px #6b3fa040}
+.card .ic{font-size:1.8rem;margin-bottom:.6rem}.card h3{color:var(--gold2);font-size:1.1rem;margin-bottom:.4rem}.card p{color:var(--mut);font-size:.95rem}
+.steps{counter-reset:s;display:grid;gap:1rem;max-width:760px;margin:auto}
+.steps li{list-style:none;counter-increment:s;display:flex;gap:1.2rem;align-items:flex-start;background:#ffffff08;border-left:2px solid var(--gold);padding:1.1rem 1.4rem;border-radius:0 14px 14px 0}
+.steps li::before{content:counter(s);font-family:Cinzel,serif;font-size:1.8rem;color:var(--gold);line-height:1}
+.dl{background:linear-gradient(160deg,#1f1136,#0f0818);border:1px solid var(--gold);border-radius:26px;padding:2.5rem;display:grid;grid-template-columns:auto 1fr;gap:2rem;box-shadow:0 0 80px #6b3fa040}
+.dl>img{width:150px;height:150px;border-radius:32px;border:1px solid #d8b46a88;box-shadow:0 10px 40px #000}
+.plat{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:1.4rem}
+.plat>div{background:#0007;border:1px solid #d8b46a33;border-radius:16px;padding:1.2rem}
+.plat h3{color:var(--gold2);font-size:1.05rem}.plat dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;margin:.7rem 0 1rem;font-size:.9rem;color:var(--mut)}.plat dd{color:var(--tx);text-align:right}
+.note{font-size:.82rem;color:var(--mut);margin-top:.7rem}
+@media(max-width:700px){.dl{grid-template-columns:1fr;text-align:center;padding:1.6rem}.dl>img{margin:auto}}
+footer{border-top:1px solid #d8b46a33;padding:3rem 6vw calc(2rem + env(safe-area-inset-bottom));text-align:center;color:var(--mut);font-size:.9rem;background:#07030c}
+footer .brand{justify-content:center;margin-bottom:.6rem}footer nav{margin:1rem 0}footer nav a{margin:0 .8rem}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header><a class="brand" href="#top"><img src="favicon-32.png" alt="" width="34" height="34">MAKINAA</a>
+<nav><a href="#game">The Game</a><a href="#features">Features</a><a href="#how">How it works</a><a class="btn gold cta" href="#download" style="padding:.5rem 1.2rem;font-size:.85rem;margin-left:1.4rem">Download</a></nav></header>
+<main id="top">
+<div class="hero">
+ <div><h1>MAKINAA</h1>
+ <div class="slogan">Trust no one. Question every claim. Survive the table.</div>
+ <p class="lead">A medieval tavern. Hidden roles. Every word could be a lie. Bluff your way through the night, call out the impostors and keep your gold — or lose everything.</p>
+ <div class="row"><a class="btn gold" href="#download">Download</a><a class="btn ghost" href="#game">Discover the Game</a></div></div>
+ <div class="art"><img src="hero.webp" alt="MAKINAA official artwork: the cast of the tavern" width="1000" height="1000" fetchpriority="high"></div>
+</div>
+<section id="game" class="rv"><h2>A Table Full of Liars</h2>
+<p class="sub">MAKINAA is a strategy, bluffing and survival game. Each player holds a secret role and makes claims that may be true or false. Decide who to believe, challenge the suspicious, manage your money — and be the last one standing at the table.</p></section>
+<section id="features"><h2 class="rv">What Awaits You</h2><p class="sub rv">Everything below is already in the game.</p>
+<div class="grid">
+<div class="card rv"><div class="ic">♠</div><h3>Strategy &amp; Bluffing</h3><p>Read the table, lie with confidence, call the bluff at the right moment.</p></div>
+<div class="card rv"><div class="ic">🎭</div><h3>Unique Roles</h3><p>A gallery of characters, each with its own secret power. Discover them in play.</p></div>
+<div class="card rv"><div class="ic">🪙</div><h3>Money &amp; Survival</h3><p>Gold is power. Spend it wisely, because every mistake costs you.</p></div>
+<div class="card rv"><div class="ic">🤖</div><h3>Play vs Bots</h3><p>Single-player mode with bots, plus a profile system to make the tavern yours.</p></div>
+<div class="card rv"><div class="ic">🌐</div><h3>Online Multiplayer</h3><p>Challenge other players online (internet connection required).</p></div>
+<div class="card rv"><div class="ic">📖</div><h3>Tutorial &amp; Rulebook</h3><p>An in-game tutorial and rules book to get you seated in minutes.</p></div>
+<div class="card rv"><div class="ic">🔊</div><h3>Cinematic Atmosphere</h3><p>Sound effects, a voice announcer and dark animated visuals.</p></div>
+<div class="card rv"><div class="ic">🌍</div><h3>English &amp; Arabic</h3><p>Play in your language, fully supported in-game.</p></div></div></section>
+<section id="how"><h2 class="rv">How It Works</h2><p class="sub rv">No spoilers — just the idea.</p>
+<ol class="steps">
+<li class="rv"><div><strong>Take your seat.</strong> You get secret character cards. Nobody else knows what you hold.</div></li>
+<li class="rv"><div><strong>Play your turn.</strong> Collect gold, or claim a character to use its power — truthfully, or not.</div></li>
+<li class="rv"><div><strong>Question every claim.</strong> Doubt a claim and the table finds out who is lying.</div></li>
+<li class="rv"><div><strong>Survive.</strong> Eliminate every other player and be the last one standing with at least one character card.</div></li></ol></section>
+<section id="shots"><h2 class="rv">Inside the Tavern</h2><p class="sub rv">Real screenshots from the game.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<img class="rv" src="shot-menu.jpg" alt="MAKINAA main menu" loading="lazy" width="1100" height="508" style="width:100%;height:auto;border-radius:14px;border:1px solid #d8b46a55">
+<img class="rv" src="shot-table.jpg" alt="MAKINAA game table" loading="lazy" width="1100" height="508" style="width:100%;height:auto;border-radius:14px;border:1px solid #d8b46a55">
+<img class="rv" src="shot-tutorial.jpg" alt="MAKINAA tutorial" loading="lazy" width="1100" height="508" style="width:100%;height:auto;border-radius:14px;border:1px solid #d8b46a55"></div></section>
+<section id="download"><h2 class="rv">Join the Table</h2><p class="sub rv">Download MAKINAA and take your seat.</p>
+<div class="dl rv"><img src="icon-512.png" alt="MAKINAA app icon" width="150" height="150">
+<div><h3 style="font-size:1.6rem;color:var(--gold)">MAKINAA</h3><p style="color:var(--mut)">Medieval strategy &amp; bluffing game. Play offline against bots or online with friends. Landscape mode.</p>
+<div class="plat">
+<div><h3>Android</h3><dl><dt>Version</dt><dd id="a-ver">—</dd><dt>Size</dt><dd id="a-size">—</dd><dt>Format</dt><dd>APK (direct download)</dd><dt>Updated</dt><dd id="a-date">—</dd></dl>
+<a id="a-btn" class="btn gold" href="#download" aria-disabled="true">Android download coming soon</a>
+<p class="note">On install, Android may ask you to allow installs from this source ("unknown sources"). Only download from this official site.</p></div>
+<div><h3>iPhone, iPad &amp; any browser</h3><dl><dt>Version</dt><dd id="i-ver">Always latest</dd><dt>Method</dt><dd id="i-met">Web app (PWA)</dd></dl>
+<a id="i-btn" class="btn ghost" href="play/">Play / Install from browser</a>
+<p class="note" id="i-note">iPhone: open the link in Safari, tap Share, then "Add to Home Screen". Android: Chrome menu, "Install app".</p></div>
+</div></div></div></section>
+</main>
+<footer><div class="brand">MAKINAA</div><p>Trust no one. Question every claim. Survive the table.</p>
+<nav><a href="#download">Download</a><a href="play/">Play in browser</a><a href="#features">Features</a><a href="mailto:contact@example.com">Contact</a><a href="privacy.html">Privacy Policy</a></nav>
+<p>© <span id="yr">2026</span> MAKINAA. All rights reserved.</p></footer>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// downloads: everything comes from config.json (real data only)
+const $=id=>document.getElementById(id);
+const fmt=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.round(b/1024)+' KB';
+fetch('config.json',{cache:'no-cache'}).then(r=>r.json()).then(c=>{
+ const a=c.android||{};
+ if(a.file&&a.sizeBytes){const b=$('a-btn');b.href=a.file;b.setAttribute('download','');b.removeAttribute('aria-disabled');b.textContent='Download for Android ('+fmt(a.sizeBytes)+')';
+  $('a-ver').textContent=c.version||'—';$('a-size').textContent=fmt(a.sizeBytes);$('a-date').textContent=a.updated||'—';}
+ const i=c.ios||{},u=i.appStoreUrl||i.testFlightUrl;
+ if(u){const b=$('i-btn');b.href=u;b.removeAttribute('aria-disabled');b.className='btn gold';b.textContent=i.appStoreUrl?'Download on the App Store':'Join the TestFlight beta';
+  $('i-met').textContent=i.appStoreUrl?'App Store':'TestFlight';$('i-ver').textContent=c.version||'—';$('i-note').textContent='';}
+}).catch(()=>{});
+// particles (embers)
+(()=>{const cv=$('fx'),x=cv.getContext('2d');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+let w,h,p=[];const rs=()=>{w=cv.width=innerWidth;h=cv.height=innerHeight;p=Array.from({length:Math.min(60,w/22|0)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.4,v:Math.random()*.4+.15,d:Math.random()*6}))};rs();addEventListener('resize',rs);
+(function f(t){x.clearRect(0,0,w,h);for(const q of p){q.y-=q.v;q.x+=Math.sin(t/1500+q.d)*.3;if(q.y<-5){q.y=h+5;q.x=Math.random()*w}x.beginPath();x.arc(q.x,q.y,q.r,0,7);x.fillStyle='rgba(216,180,106,'+(.25+.35*Math.sin(t/700+q.d))+')';x.fill()}requestAnimationFrame(f)})(0)})();
+</script>
+</body></html>
