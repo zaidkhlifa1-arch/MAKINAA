@@ -1,0 +1,106 @@
+name: Build MAKINAA (APK + website)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # Keeps the same signing key between builds so new APKs can update old installs
+      - name: Restore signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: makinaa-signing-key-v1
+
+      - name: Prepare icons and project
+        run: |
+          set -e
+          which convert || sudo apt-get install -y imagemagick
+          mkdir -p app/www app/assets
+          cp game.html app/www/index.html
+          cp package.json capacitor.config.json app/
+          convert icon.png -resize 1024x1024 app/assets/icon-only.png
+          convert icon.png -resize 676x676 -background none -gravity center -extent 1024x1024 app/assets/icon-foreground.png
+          convert -size 1024x1024 xc:'#0b0612' app/assets/icon-background.png
+          convert -size 2732x2732 xc:'#0b0612' \( icon.png -resize 1100x1100 \) -gravity center -composite app/assets/splash.png
+          cp app/assets/splash.png app/assets/splash-dark.png
+
+      - name: Create Android project
+        working-directory: app
+        run: |
+          set -e
+          npm install
+          npx cap add android
+          npx capacitor-assets generate --android --iconBackgroundColor '#0b0612' --splashBackgroundColor '#0b0612'
+          # landscape + fullscreen (the game is landscape only)
+          sed -i '0,/<activity/s//<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
+          sed -i '/<style name="AppTheme.NoActionBar"/a\        <item name="android:windowFullscreen">true<\/item>\n        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges<\/item>' android/app/src/main/res/values/styles.xml
+          # version
+          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
+          npx cap sync android
+
+      - name: Build APK
+        working-directory: app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Assemble website
+        run: |
+          set -e
+          APK=app/android/app/build/outputs/apk/debug/app-debug.apk
+          test -f "$APK"
+          mkdir -p _site/downloads _site/play
+          cp "$APK" _site/downloads/MAKINAA.apk
+          cp index.html privacy.html hero.webp icon-192.png icon-512.png apple-touch-icon.png favicon-32.png og-image.jpg shot-*.jpg _site/
+          python3 make-play.py game.html _site/play/index.html
+          cp play-manifest.webmanifest _site/play/manifest.webmanifest
+          cp play-sw.js _site/play/sw.js
+          touch _site/.nojekyll
+          SIZE=$(stat -c%s _site/downloads/MAKINAA.apk) VER="1.0.${{ github.run_number }}" node -e '
+            const fs=require("fs");const c=JSON.parse(fs.readFileSync("config.json","utf8"));
+            c.version=process.env.VER;
+            c.android={file:"downloads/MAKINAA.apk",sizeBytes:+process.env.SIZE,updated:new Date().toISOString().slice(0,10)};
+            fs.writeFileSync("_site/config.json",JSON.stringify(c,null,2));'
+          cat _site/config.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MAKINAA-apk
+          path: _site/downloads/MAKINAA.apk
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
