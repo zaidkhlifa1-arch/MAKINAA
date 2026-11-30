@@ -62,11 +62,43 @@ jobs:
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
           npx cap sync android
 
-      - name: Build APK
+      -       - name: Build APK
         working-directory: app/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Collect Android Gradle diagnostics
+        if: always()
+        run: |
+          mkdir -p gradle-diagnostics
+
+          for f in \
+            app/android/settings.gradle \
+            app/android/settings.gradle.kts \
+            app/android/build.gradle \
+            app/android/build.gradle.kts \
+            app/android/app/build.gradle \
+            app/android/app/build.gradle.kts \
+            app/android/gradle.properties \
+            app/android/gradle/wrapper/gradle-wrapper.properties \
+            app/android/variables.gradle \
+            app/android/capacitor.settings.gradle \
+            app/package.json \
+            app/package-lock.json
+          do
+            if [ -f "$f" ]; then
+              cp --parents "$f" gradle-diagnostics/
+            fi
+          done
+
+      - name: Upload Android diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MAKINAA-Gradle-Diagnostics
+          path: gradle-diagnostics/
+          if-no-files-found: warn
 
       - name: Assemble website
         run: |
