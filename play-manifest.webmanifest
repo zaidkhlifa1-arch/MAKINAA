@@ -4,7 +4,7 @@
   "description": "Medieval strategy and bluffing game. Trust no one.",
   "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "display_override": [
     "fullscreen",
     "standalone"
@@ -31,5 +31,10 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "id": "./",
+  "lang": "en",
+  "categories": [
+    "games"
   ]
 }

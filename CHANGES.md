@@ -1,9 +1,7 @@
-# MAKINAA update v3 — changes (all in game.html)
-1. Politician: draw 2 / hold 3 / return 1 now shows the three held cards as real card art (temporary full-screen reveal, tap one to return it). Works for human (local + online) and bots; only the deciding player is ever sent the cards.
-2. Hidden role cards in hand ~15% bigger (capped by screen width, no overlap with the nameplate).
-3. Terrorist visible name masked: English T*rr*orist, Arabic الإر*ها*بي, Tounsi تي*رر*و (card art plate, menus, logs, rulebook). Internal id "X" untouched; announcer voice reads the real word.
-4. Money card art (the "MONEY" card) replaces coins everywhere (seats, bank, fly animation); both faces of the flying/flipping card use the same art. 1 card per money point; economy unchanged.
-5. Language: Tunisian button in Settings / first-run profile opens two sub-options: "Tounsi" and "Tounsi m7ar7er +18 🌶️" (full dictionaries: UI, logs, announcer, multiplayer, rulebook/tutorial, role pages). +18 = Tounsi + accusation button, accusation log lines and caption.
-6. Tounsi card names: سارق / حاكم / تيررو / كولونال / بيسنس وومان / تاكس / بوليتيسيان / فلوس.
-7. "موت عصبة" pops up near a player when they lose a card to an attack (standard attack, Terrorist, Colonel precision). Not on blocked attacks nor on accusation losses.
-8. Voice: Tunisian reuses the Arabic voice engine (ar-TN preferred if installed); en/ar behaviour unchanged.
+# MAKINAA update v4 — changes
+Files changed: game.html, index.html, play-manifest.webmanifest (play-sw.js, package.json, README-AR.md unchanged).
+
+1. How to Play furniture bug — NOT changed. The supplied files contain no lobby furniture artwork and no absolutely-positioned Rules/Roles icons (lobby = CSS gradient, How to Play = two flex cards). Need the file/screenshot of the build that has the furniture.
+2. Intro "Developed by zayd": 5.0 s (CSS 5 s + removed at 5000 ms), per-letter golden reveal, glow, embers, light sweep, fade-out. Plays once per app start.
+3. Tounsi m7ar7er +18: exact phrases with seat numbers (not names) for accuse button, log, caption, announcer, caught-lying. "موت عصبة!" is now big slam + screen shake, ONLY in +18, once per real card loss/elimination (incl. 13-money). Website language section lists all 4 languages.
+4. iPhone: manifest standalone, Apple meta + touch icon, iOS-only install steps (game banner + website), hidden when already installed; Android APK card untouched (hidden only for iPhone/iPad).

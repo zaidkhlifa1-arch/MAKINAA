@@ -1,4 +1,5 @@
 <!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>MAKINAA</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MAKINAA"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b0612"><meta name="format-detection" content="telephone=no"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="icon" type="image/png" href="../favicon-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--k:.75;color-scheme:dark;--gd:#c9a14a;--tx:#e9dcc0;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
@@ -400,6 +401,15 @@ body.ingame:not(.mmon) #xg:active{transform:scale(.93)}
 #h-lg,#h-x{min-width:max(52px,8vmin);min-height:max(52px,8vmin);height:max(52px,8vmin);padding:0 max(14px,1.6vmin);font-size:max(18px,3vmin);display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #h-x{min-width:max(52px,8vmin);width:max(52px,8vmin);font-size:max(22px,3.6vmin)}
 /* big end-of-match screen */
+/* iPhone / iPad: Home Screen install hint (shown only in Safari, never when already installed) */
+#ios-i{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;width:min(94vw,520px);padding:14px 16px 14px;border:1px solid #a8822f;border-radius:14px;background:linear-gradient(#2c1a0e,#110905);color:#efe3c4;font:500 15px/1.45 Inter,Cairo,system-ui,sans-serif;box-shadow:0 8px 30px #000c,0 0 24px #ffb84a22;animation:iosUp .5s ease both}
+@keyframes iosUp{from{opacity:0;transform:translate(-50%,16px)}}
+#ios-i b.t{display:block;font:800 16px Cinzel,Cairo,Georgia,serif;color:#ffd27a;margin-bottom:6px;padding-inline-end:34px}
+#ios-i ol{margin:0;padding-inline-start:1.3em}#ios-i li{margin:3px 0}
+#ios-i .ix{position:absolute;top:6px;inset-inline-end:8px;width:44px;height:44px;border:0;background:none;color:#e8d7a6;font-size:22px;cursor:pointer;padding:0;touch-action:manipulation}
+#ios-i .ok{margin-top:10px;width:100%;min-height:44px;font:700 15px Cinzel,Cairo,Georgia,serif;color:#e8d7a6;border:1px solid #a8822f;border-radius:10px;background:linear-gradient(#3a2412,#150b05);cursor:pointer}
+html,body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+html.nofs #fs{display:none}
 #endov{position:fixed;inset:0;z-index:62;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#1a0a0add,#000000f2 85%)}
 .en-box{display:flex;flex-direction:column;align-items:center;gap:max(12px,2.4vmin);padding:max(18px,4vmin) max(18px,5vmin);max-width:94vw;text-align:center}
 .en-crown{font-size:max(34px,9vmin);line-height:1;color:#ffd27a;text-shadow:0 0 .5em #ffb84a;animation:enp 3s ease-in-out infinite}
@@ -420,12 +430,23 @@ html[lang=ar] .en-b{font-family:var(--arf);letter-spacing:0;text-transform:none}
 #mmend .lrow .lbt{width:min(82vw,420px);min-height:max(58px,12vmin);font:800 max(17px,4.2vmin) Cinzel,Georgia,serif;letter-spacing:.12em;text-transform:uppercase;border-radius:max(10px,2vmin)}
 html[lang=ar] #mmend .lrow .lbt{font-family:var(--arf);letter-spacing:0;text-transform:none}
 /* intro */
-#intro{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4vmin;background:radial-gradient(ellipse at 50% 45%,#2a1408,#050202 75%);animation:intA 2.2s ease-in-out forwards;pointer-events:auto}
-#intro .in-t{font:italic 600 max(22px,6vmin) Georgia,'Times New Roman',serif;letter-spacing:.08em;background:linear-gradient(90deg,#8a6322,#f3e3b0 45%,#b8923a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 1.6vmin #c9a14a66);animation:intT 2.2s ease-out both}
-#intro .in-l{display:block;width:min(46vw,260px);height:2px;background:linear-gradient(90deg,#0000,#d8b46a,#0000);animation:intL 2.2s ease-out both}
-@keyframes intA{0%{opacity:0}22%{opacity:1}78%{opacity:1}100%{opacity:0;visibility:hidden}}
-@keyframes intT{0%{letter-spacing:.2em;transform:translateY(1vmin)}60%{letter-spacing:.08em;transform:none}100%{transform:none}}
-@keyframes intL{0%{transform:scaleX(0)}50%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+#intro{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#2b1409 0,#0d0605 52%,#030101 100%);animation:intA 5s linear forwards;pointer-events:auto;-webkit-user-select:none;user-select:none}
+#intro::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#0000 38%,#000d 100%);pointer-events:none}
+#intro .in-g{position:absolute;left:50%;top:50%;width:min(130vmin,1100px);height:min(46vmin,380px);transform:translate(-50%,-50%) scale(.5);border-radius:50%;background:radial-gradient(ellipse,#d8b46a55 0,#b8812a22 45%,#0000 70%);opacity:0;animation:intG 4.4s ease-out forwards}
+#intro .in-e i{position:absolute;bottom:-2vmin;width:.7vmin;height:.7vmin;min-width:3px;min-height:3px;border-radius:50%;background:#f3d489;box-shadow:0 0 1.4vmin #ffb84a;opacity:0;animation:intE linear forwards}
+#intro .in-w{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:2.6vmin;padding:0 4vw;text-align:center}
+#intro .in-t{display:block;direction:ltr;font:italic 600 max(26px,8.2vmin) Georgia,'Times New Roman',serif;letter-spacing:.07em;white-space:nowrap;filter:drop-shadow(0 0 1.8vmin #c9a14a77) drop-shadow(0 .4vmin .6vmin #000)}
+#intro .in-t b{display:inline-block;white-space:pre;font-weight:inherit;background:linear-gradient(#fff6d0,#e2c070 48%,#8a6322);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;opacity:0;animation:intB 1.15s cubic-bezier(.16,.84,.24,1) forwards;animation-delay:calc(.55s + var(--i)*.065s)}
+#intro .in-l{display:block;position:relative;width:min(56vw,340px);height:2px;background:linear-gradient(90deg,#0000,#d8b46a,#0000);transform:scaleX(0);animation:intL 1.2s ease-out 1.9s forwards}
+#intro .in-l::after{content:"\25C6";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font-size:max(10px,1.8vmin);color:#f3d489;text-shadow:0 0 1vmin #ffb84a;line-height:1}
+#intro .in-s{position:absolute;inset:-20% 0;z-index:3;pointer-events:none;background:linear-gradient(100deg,#0000 42%,#fff4c855 50%,#0000 58%);mix-blend-mode:screen;transform:translateX(-110%);animation:intS 1.3s ease-in-out 2.7s forwards}
+@keyframes intA{0%{opacity:0}7%{opacity:1}84%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes intB{0%{opacity:0;filter:blur(1.4vmin);transform:translateY(2.2vmin) scale(1.35)}100%{opacity:1;filter:blur(0);transform:none}}
+@keyframes intL{to{transform:scaleX(1)}}
+@keyframes intG{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}45%{opacity:1}100%{opacity:.85;transform:translate(-50%,-50%) scale(1.08)}}
+@keyframes intS{to{transform:translateX(110%)}}
+@keyframes intE{0%{opacity:0;transform:translate(0,0)}15%{opacity:.85}100%{opacity:0;transform:translate(var(--dx,3vmin),-105vh)}}
+@media (prefers-reduced-motion:reduce){#intro .in-s,#intro .in-e{display:none}}
 /* performance: cheaper compositing, graceful degradation when the device cannot hold 60 fps */
 .lite{mix-blend-mode:normal;inset:10% 15%;background:radial-gradient(ellipse 74% 60% at 50% 37.5%,#ffb45f40,#ff8a2a14 45%,#0000 72%)}
 .lbg,.lamp,.lite{will-change:transform,opacity}
@@ -460,11 +481,17 @@ html[lang=ar] .pkt{font-family:var(--arf,Cairo,sans-serif);letter-spacing:0;dire
 .im.mx{position:relative;container-type:size}
 .arp.en{direction:ltr;font:700 7.4cqh/1.05 Cinzel,Georgia,serif;letter-spacing:.1cqh;color:#f1d48a}
 /* "موت عصبة" */
-.dth{position:absolute;z-index:26;transform:translate(-50%,0);white-space:nowrap;font:800 max(13px,2.5vh) Cairo,'Noto Kufi Arabic','Geeza Pro',Tahoma,sans-serif;color:#ff6a5a;direction:rtl;text-shadow:0 0 1.2vh #ff2a1a,0 .25vh .5vh #000;pointer-events:none;padding:.2vh 1.2vh;background:#1a0505cc;border:1px solid #ff4a3a88;border-radius:.8vh}
+.dthov{position:fixed;inset:0;z-index:96;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.dth-f{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#ff2a1a00 25%,#c4100055 100%);opacity:0;animation:dthF calc(1.9s*max(var(--k),.6)) ease-out forwards}
+.dth-r{position:absolute;left:50%;top:50%;width:20vmin;height:20vmin;margin:-10vmin 0 0 -10vmin;border-radius:50%;border:.8vmin solid #ff5a3acc;opacity:0;animation:dthR calc(1.1s*max(var(--k),.6)) cubic-bezier(.1,.7,.2,1) .12s forwards}
+.dth-t{position:relative;white-space:nowrap;font:900 max(48px,17vmin)/1.1 Cairo,'Noto Kufi Arabic','Geeza Pro',Tahoma,sans-serif;color:#ff3b2a;direction:rtl;letter-spacing:0;text-shadow:0 0 2vmin #ff1a0a,0 0 6vmin #a80c00,0 .8vmin 0 #4a0500,0 1.4vmin 2.4vmin #000;-webkit-text-stroke:.35vmin #1a0200;paint-order:stroke fill;opacity:0;animation:dthT calc(2.1s*max(var(--k),.6)) cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes dthT{0%{opacity:0;transform:scale(4.2) rotate(-7deg);filter:blur(1.4vmin)}14%{opacity:1;transform:scale(.9) rotate(2deg);filter:blur(0)}22%{transform:scale(1.08) rotate(-1deg)}30%{transform:scale(1) rotate(0)}78%{opacity:1;transform:scale(1.04)}100%{opacity:0;transform:scale(1.25) translateY(-3vmin);filter:blur(.8vmin)}}
+@keyframes dthF{0%{opacity:0}10%{opacity:1;background:radial-gradient(ellipse at 50% 50%,#ff3a2a66 0,#c4100077 100%)}100%{opacity:0}}
+@keyframes dthR{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(9)}}
 .tsub[hidden]{display:none!important}.tsub{margin-top:.8vmin}
 html[data-lang=tn] .lng .lbt,html[data-lang=tnx] .lng .lbt{letter-spacing:0}
 </style>
-</head><body><div id="intro" aria-hidden="true"><span class="in-t">Developed by zayd</span><i class="in-l"></i></div><script>setTimeout(function(){var i=document.getElementById("intro");if(i)i.style.pointerEvents="none"},1700);setTimeout(function(){var i=document.getElementById("intro");if(i)i.remove()},2400)</script><button id="mu" onclick="mute=!mute;this.textContent=mute?'🔇':'🔊'">🔊</button><button id="fs" onclick="fs()">⛶</button><div id="fx"></div><div id="cx"></div><div id="rot"></div><div id="app"></div>
+</head><body><div id="intro" aria-hidden="true"><div class="in-g"></div><div class="in-e"></div><div class="in-w"><span class="in-t">Developed by zayd</span><i class="in-l"></i></div><div class="in-s"></div></div><script>(function(){var I=document.getElementById("intro");if(!I)return;var t=I.querySelector(".in-t"),x=t.textContent,h="";for(var k=0;k<x.length;k++)h+='<b style="--i:'+k+'">'+x.charAt(k)+"</b>";t.innerHTML=h;var e="",n;for(n=0;n<16;n++)e+='<i style="left:'+(4+n*6)+"%;--dx:"+((n%5-2)*2.2)+"vmin;animation-duration:"+(3.2+(n*37%20)/10)+"s;animation-delay:"+(0.25+(n*53%18)/10)+'s"></i>';I.querySelector(".in-e").innerHTML=e;setTimeout(function(){I.style.pointerEvents="none"},4200);setTimeout(function(){if(I.parentNode)I.parentNode.removeChild(I)},5000)})()</script><button id="mu" onclick="mute=!mute;this.textContent=mute?'🔇':'🔊'">🔊</button><button id="fs" onclick="fs()">⛶</button><div id="fx"></div><div id="cx"></div><div id="rot"></div><div id="app"></div>
 <script>
 /* ANIMATION SPEED: every animation duration / delay is multiplied by this factor (lower = faster, 1 = original). */
 const ANIM_SPEED=.75,VOICE_RATE=1.1; /* VOICE_RATE: announcer speed (was .8) */document.documentElement.style.setProperty('--k',ANIM_SPEED);
@@ -686,10 +713,16 @@ ar:{you:'أنت',logo:'ماكينة',welcome:'مرحبًا بك في ماكين�
  sp13:p=>`${GN(p,'بلغ','بلغت','بلغتَ')}${VS(p)} ثلاث عشرة عملة.`,spWin:p=>p.h?'لقد فزتَ بماكينة.':`${GN(p,'فاز','فازت')} ${N(p)} بماكينة.`,
  spCoin:p=>`${GN(p,'يجمع','تجمع')}${VS(p)} عملة واحدة.`}};
 /* Tounsi m7ar7er +18 = normal Tounsi + the 3 spicy accusation expressions (button, log line, caption) */
+/* player NUMBER (seat position, 1-based; same number on every device in an online match) - never the name */
+const PN=p=>{const i=P.indexOf(p);return (typeof MM!=='undefined'&&MM&&MM.on?mmSrv(i):i)+1};
 I18N.tnx=Object.assign({},I18N.tn,{
  accuse:'تحشي فيه!',accuseLie:'تحشي فيه!',
- accLog:(q,c)=>c.h?`${ST(q)} قللك تحشي فيه`:q.h?`انت قلت للاعب ${N(c)} تحشي في`:`${ST(q)} قال للاعب ${N(c)} تحشي في`,
- capAcc:q=>`${N(q)}: تحشي فيه!`});
+ accLog:(q,c)=>c.h?`لاعب ${PN(q)} قلك تحشي فيه!`:`لاعب ${PN(q)} قال للاعب ${PN(c)} تحشي في!`,
+ capAcc:q=>q.h?'تحشي فيه!':`لاعب ${PN(q)}: تحشي فيه!`,
+ lieLog:c=>c.h?'هاك طلعت تحشي فيه':`لاعب ${PN(c)} طلع يحشي فيه`,
+ capLie:c=>c.h?'هاك طلعت تحشي فيه':`لاعب ${PN(c)} طلع يحشي فيه`,
+ spAcc:q=>q.h?'تحشي فيه!':`لاعب ${PN(q)} قال تحشي فيه!`,
+ spLie:c=>c.h?'هاك طلعت تحشي فيه':`لاعب ${PN(c)} طلع يحشي فيه`});
 
 function applyLang(){const d=document.documentElement,ar=AR();d.lang=ar?'ar':'en';d.setAttribute('data-lang',LANG);d.dir=ar?'rtl':'ltr';document.title=ar?'ماكينة · MAKINAA':'MAKINAA';const r=$('#rot');if(r)r.innerHTML=tr('rot')}
 const LGB=(c)=>{const x=c?' '+c:'';return `<div class="lrow"><button class="lbt${x}${LANG=='en'?' on':''}" lang="en" dir="ltr" onclick="setLang('en')">English</button><button class="lbt${x}${AR()?' on':''}" lang="ar" dir="rtl" onclick="setLang('ar')">العربية</button><button class="lbt${x}${TN()||LSUB?' on':''}" id="tnb" lang="ar" dir="rtl" onclick="tnMenu()">تونسي</button></div><div class="lrow tsub" ${TN()||LSUB?'':'hidden'}><button class="lbt${x}${LANG=='tn'?' on':''}" lang="en" dir="ltr" onclick="setLang('tn')">Tounsi</button><button class="lbt${x}${LANG=='tnx'?' on':''}" lang="en" dir="ltr" onclick="setLang('tnx')">Tounsi m7ar7er +18 🌶️</button></div>`};
@@ -985,11 +1018,11 @@ async function mmPlay(ev){const d=mmDec;
  switch(ev.t){
   case 'turn':render();announceTurn(cur);break;
   case 'log':if(ev.k=='honest'||ev.k=='lieLog')DTHSKIP=1;log(tr(ev.k,...d(ev.a)));break;
-  case 'boom':if(ev.ck=='capLost'){const lp=ev.who>=0?P[mmLoc(ev.who)]:null;if(DTHSKIP)DTHSKIP=0;else if(lp)setTimeout(()=>deathTxt(lp),DUR.boom*.55)}await boom(ev.ic,tr(ev.ck,...d(ev.ca)),ev.col,ev.kd,ev.who>=0?P[mmLoc(ev.who)]:null,ev.sp?[tr(ev.sp.k,...d(ev.sp.a)),ev.sp.pr]:null);break;
+  case 'boom':if(ev.ck=='capLost'){const lp=ev.who>=0?P[mmLoc(ev.who)]:null;if(lp)setTimeout(()=>deathTxt(lp),DUR.boom*.55)}await boom(ev.ic,tr(ev.ck,...d(ev.ca)),ev.col,ev.kd,ev.who>=0?P[mmLoc(ev.who)]:null,ev.sp?[tr(ev.sp.k,...d(ev.sp.a)),ev.sp.pr]:null);break;
   case 'cin':await cinQ(ev.kind,P[mmLoc(ev.p)]);break;
   case 'say':say(tr(ev.k,...d(ev.a)),ev.pr);break;
   case 'hurt':fxq.push(['#p'+mmLoc(ev.p),'h']);render();break;
-  case 'out':{const p=P[mmLoc(ev.p)];KEEP.add(p);cinQ('kill',p);say(tr('spElim',p),3);log(tr('outLog',p,tr(ev.why)));await CIN.chain;break}
+  case 'out':{const p=P[mmLoc(ev.p)];if(ev.why=='why13')setTimeout(()=>deathTxt(p),DUR.boom*.55);KEEP.add(p);cinQ('kill',p);say(tr('spElim',p),3);log(tr('outLog',p,tr(ev.why)));await CIN.chain;break}
   case 'sync':render();break;
   case 'over':break}}
 async function mmDrain(){if(MM.play)return;MM.play=1;try{while(MM.q.length){const ev=MM.q.shift();try{await mmPlay(ev)}catch(e){console.error(e)}}}finally{MM.play=0}mmAfter()}
@@ -1309,14 +1342,19 @@ async function game(){const mid=MID;let i=0;
  while(alive().length>1){if(mid!==MID)return;const p=P[i++%P.length];if(!p.a)continue;cur=p;render();announceTurn(p);await turn(p);if(mid!==MID)return;await CIN.chain;if(mid!==MID)return;await sleep(DUR.turn)}
  if(mid!==MID)return;await CIN.chain;if(mid!==MID)return;cur=null;const x=alive()[0];log(tr('winLog',x));await cinQ('win',x);await boom('🏆',tr('champ',x),'#f2c555','win',x,[tr('spWin',x),3]);if(mid!==MID)return;
  const c=await endUI(x);if(mid!==MID)return;if(c==1){const n=P.length;endClose();vstop();VQ=[];start(n)}else{endClose();home()}}
-function out(p,why){if(!p.a)return;p.a=0;KEEP.add(p);cinQ('kill',p);say(tr('spElim',p),3);bomb.push(...p.c);p.c=[];p.m=0;log(tr('outLog',p,tr(why)))}
+function out(p,why){if(!p.a)return;p.a=0;if(why=='why13')setTimeout(()=>deathTxt(p),DUR.boom*.55);KEEP.add(p);cinQ('kill',p);say(tr('spElim',p),3);bomb.push(...p.c);p.c=[];p.m=0;log(tr('outLog',p,tr(why)))}
 function gain(p,n){const k=Math.min(n,bank());p.m+=k;if(k)fxq.push(['#p'+P.indexOf(p)+' .m','g']);if(k>=2&&p.m<13)say(tr('spCollect',p,k),2);if(p.m>=13){boom('IMG:M',tr('cap13',p),'#ffb020','kill',p,[tr('sp13',p),3]);out(p,'why13')}}
 let DTHSKIP=0;
-function deathTxt(p){const f=$('#fx');if(!f||!P.length)return;const i=P.indexOf(p);if(i<0)return;const s=SP(i,P.length),e=document.createElement('div');e.className='dth';e.textContent='موت عصبة';e.style.cssText=`left:${s.x}%;top:${Math.max(7,s.y-(i?10:13))}%`;f.appendChild(e);
- e.animate([{opacity:0,transform:'translate(-50%,0) scale(.6)'},{opacity:1,transform:'translate(-50%,-1.2vh) scale(1.1)',offset:.22},{opacity:1,transform:'translate(-50%,-2vh) scale(1)',offset:.78},{opacity:0,transform:'translate(-50%,-4vh) scale(1)'}],{duration:2000*ANIM_SPEED,easing:'ease-out'}).onfinish=()=>e.remove()}
+const DT_LAST={p:null,t:0};
+/* "موت عصبة!" - ONLY in Tounsi m7ar7er +18. Called once per real card loss / elimination (never for blocked or cancelled attacks). */
+function deathTxt(p){if(LANG!='tnx'||!P.length||!p)return;const n=performance.now();if(DT_LAST.p===p&&n-DT_LAST.t<900)return;DT_LAST.p=p;DT_LAST.t=n;
+ const o=document.createElement('div');o.className='dthov';o.setAttribute('aria-hidden','true');o.innerHTML='<i class="dth-f"></i><i class="dth-r"></i><div class="dth-t" dir="rtl" lang="ar">موت عصبة!</div>';document.body.appendChild(o);
+ const sc=$('#scene'),k=Math.max(ANIM_SPEED,.6);
+ try{sc&&sc.animate([{translate:'0 0',rotate:'0deg'},{translate:'-2.4vmin 1.4vmin',rotate:'-.7deg',offset:.08},{translate:'2.2vmin -1.6vmin',rotate:'.6deg',offset:.18},{translate:'-1.6vmin -1vmin',rotate:'-.4deg',offset:.3},{translate:'1.2vmin 1vmin',rotate:'.3deg',offset:.45},{translate:'-.6vmin .4vmin',offset:.65},{translate:'0 0',rotate:'0deg'}],{duration:620*k,easing:'ease-out'})}catch(e){}
+ setTimeout(()=>{if(o.parentNode)o.remove()},2300*k)}
 async function lose(p,role,atk){if(!p.a)return;let i;
  if(role)i=p.c.indexOf(role);else if(p.h&&p.c.length>1)i=await ask(tr('sacrifice'),p.c.map(x=>RN(x)));else i=Math.floor(Math.random()*p.c.length);
- const x=p.c.splice(i,1)[0];bomb.push(x);fxq.push(['#p'+P.indexOf(p),'h']);log(tr('loseLog',p,x));if(atk)setTimeout(()=>deathTxt(p),DUR.boom*.55);await boom('IMG:'+x,tr('capLost',p,x),'#ff2a4a','kill',p,[tr('spLost',p,x),3]);if(!p.c.length)out(p,'whyLast');else cinQ('bomb',p);await CIN.chain}
+ const x=p.c.splice(i,1)[0];bomb.push(x);fxq.push(['#p'+P.indexOf(p),'h']);log(tr('loseLog',p,x));setTimeout(()=>deathTxt(p),DUR.boom*.55);await boom('IMG:'+x,tr('capLost',p,x),'#ff2a4a','kill',p,[tr('spLost',p,x),3]);if(!p.c.length)out(p,'whyLast');else cinQ('bomb',p);await CIN.chain}
 function swap(p,i){deck.push(p.c.splice(i,1)[0]);p.c.push(deck.shift())}
 async function chal(c,role,q){log(tr('accLog',q,c));await boom('⚡',tr('capAcc',q),'#ffd24a','acc',q,[tr('spAcc',q),3]);
  if(c.c.includes(role)){log(tr('honest',c,role));await boom('IMG:'+role,tr('capTruth',c,role),'#4cff7a','truth',c,[tr('spTruth'),3]);if(role!='J')swap(c,c.c.indexOf(role));await lose(q);return true}
@@ -1777,4 +1815,22 @@ const _lb=window.lobby;window.lobby=function(v){if(v==='how'){open('menu');retur
 const _ps=window.profSave;window.profSave=function(){const first=!PROF;_ps.apply(this,arguments);if(first&&PROF&&!seen())setTimeout(()=>{if(q('#lc')&&!(ov&&ov.classList.contains('on')))open('tut')},350)};
 const fab=document.createElement('button');fab.id='h-fab';fab.type='button';fab.textContent='?';fab.setAttribute('aria-label','How to Play');fab.onclick=()=>open('menu');document.body.appendChild(fab);
 return H})();
+</script><script>
+/* iPhone/iPad Home Screen (PWA) install hint. Only on iOS Safari, only when NOT already installed, never in the Android/iOS native wrapper. */
+(function(){
+ var ua=navigator.userAgent||'',ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ var sa=!!navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||(window.matchMedia&&matchMedia('(display-mode: fullscreen)').matches);
+ if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled))document.documentElement.classList.add('nofs');
+ if(!ios||sa||window.Capacitor)return;
+ var KEY='makinaa_ios_hint';try{if(localStorage.getItem(KEY))return}catch(e){}
+ var T={en:{h:'Install MAKINAA on your iPhone',s:['Open this page in <b>Safari</b>.','Tap the <b>Share</b> button (the square with an arrow).','Choose <b>“Add to Home Screen”</b>.','Tap <b>“Add”</b> to confirm.'],ok:'Got it'},
+  ar:{h:'ثبّت ماكينة على الآيفون',s:['افتح هذه الصفحة في <b>Safari</b>.','اضغط زر <b>المشاركة</b> (المربع والسهم).','اختر <b>«إضافة إلى الشاشة الرئيسية»</b>.','اضغط <b>«إضافة»</b> للتأكيد.'],ok:'فهمت'}};
+ function show(){if(document.getElementById('ios-i')||!document.getElementById('lc'))return;
+  var L=(typeof AR==='function'&&AR())?'ar':'en',t=T[L],d=document.createElement('div');d.id='ios-i';d.setAttribute('role','dialog');d.dir=L=='ar'?'rtl':'ltr';
+  d.innerHTML='<button class="ix" type="button" aria-label="Close">✕</button><b class="t">'+t.h+'</b><ol>'+t.s.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol><button class="ok" type="button">'+t.ok+'</button>';
+  function done(){try{localStorage.setItem(KEY,'1')}catch(e){}d.remove()}
+  d.querySelector('.ix').onclick=done;d.querySelector('.ok').onclick=done;document.body.appendChild(d)}
+ /* wait until the 5 s intro is gone, then show once the lobby is on screen */
+ setTimeout(function(){show();var n=0,iv=setInterval(function(){if(document.getElementById('ios-i')||++n>20)return clearInterval(iv);show()},1500)},5400);
+})();
 </script></body></html>
