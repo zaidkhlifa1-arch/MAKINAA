@@ -5,3 +5,5 @@ Files changed: game.html, index.html, play-manifest.webmanifest (play-sw.js, pac
 2. Intro "Developed by zayd": 5.0 s (CSS 5 s + removed at 5000 ms), per-letter golden reveal, glow, embers, light sweep, fade-out. Plays once per app start.
 3. Tounsi m7ar7er +18: exact phrases with seat numbers (not names) for accuse button, log, caption, announcer, caught-lying. "موت عصبة!" is now big slam + screen shake, ONLY in +18, once per real card loss/elimination (incl. 13-money). Website language section lists all 4 languages.
 4. iPhone: manifest standalone, Apple meta + touch icon, iOS-only install steps (game banner + website), hidden when already installed; Android APK card untouched (hidden only for iPhone/iPad).
+
+5. How to Play ghosting fix (found from your screenshots): the overlay faded in with an opacity animation, so the lobby (title, buttons, profile card, ? button) showed through it. Overlay is now solid from the first frame and the lobby/maniac/floating buttons are hidden underneath while it is open (body.h-open).

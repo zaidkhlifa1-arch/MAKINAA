@@ -252,7 +252,8 @@ body.inroom .mnw,body.inroom .mnlf{display:none!important}
 #h-fab{position:fixed;top:1.5vh;right:calc(2*max(52px,8vh) + 4.5vh);z-index:70;width:max(52px,8vh);height:max(52px,8vh);border-radius:1.4vh;border:2px solid #a8822f;background:linear-gradient(#3a2412,#150b05);color:#ffd27a;font:800 max(24px,4.2vh) Cinzel,Georgia,serif;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 .5vh 1.5vh #000;transition:transform .15s,box-shadow .2s;padding:0}
 #h-fab:hover{transform:scale(1.08);box-shadow:0 0 2.5vh #ffb84a88}#h-fab:active{transform:scale(.93)}
 .h-ov{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;color:#efe3c4;font:500 clamp(14px,2.3vmin,21px)/1.5 Inter,Cairo,system-ui,sans-serif}
-.h-ov.on{display:flex;animation:hfi .35s ease}@keyframes hfi{from{opacity:0}}
+.h-ov{background:#120805}.h-ov.on{display:flex}
+body.h-open #lob,body.h-open .mnl,body.h-open #h-fab,body.h-open #mu,body.h-open #fs{visibility:hidden!important}@keyframes hfi{from{opacity:0}}
 .h-ov *{box-sizing:border-box}
 .h-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 50% 25%,#3d1f11 0,#1b0d08 55%,#050202 100%)}
 .h-bg i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ffd27a;opacity:.5;animation:hdu linear infinite}
@@ -1755,8 +1756,8 @@ function mk(){if(ov)return;ov=document.createElement('div');ov.id='h-ov';ov.clas
  ov.innerHTML=`<div class="h-bg">${Array.from({length:12},(_,i)=>`<i style="left:${(i*83)%100}%;animation-duration:${14+i%5*3}s;animation-delay:-${i*2}s"></i>`).join('')}</div><div class="h-top"><button class="h-ib" id="h-lg" type="button" onclick="HT.lang()"></button><button class="h-ib" id="h-x" type="button" onclick="HT.close()">✕</button></div><div id="h-v"></div>`;
  document.body.appendChild(ov);
  if(!keyOn){keyOn=true;document.addEventListener('keydown',e=>{if(!ov||!ov.classList.contains('on'))return;if(e.key=='Escape'){e.preventDefault();close()}else if(S.v=='rules'&&(e.key=='ArrowRight'||e.key=='ArrowLeft')){e.preventDefault();flip((e.key=='ArrowRight')==(LANG!='ar')?1:-1)}})}}
-function open(v){mk();S={v:v||'menu',t:0,s:0,m:0,z:0,l:0};fl=false;ov.classList.add('on');render()}
-function close(){if(!ov)return;if(S.v=='tut'||S.v=='done')mark();ov.classList.remove('on');const v=q('#h-v');if(v)v.innerHTML='';fl=false}
+function open(v){mk();S={v:v||'menu',t:0,s:0,m:0,z:0,l:0};fl=false;ov.classList.add('on');document.body.classList.add('h-open');render()}
+function close(){if(!ov)return;if(S.v=='tut'||S.v=='done')mark();ov.classList.remove('on');document.body.classList.remove('h-open');const v=q('#h-v');if(v)v.innerHTML='';fl=false}
 function go(v){S.v=v;S.s=0;fl=false;render()}
 function lang(){if(!q('#lc'))return;setLang(LANG=='en'?(LASTAR||'ar'):'en');render()}
 const ar=()=>AR();
