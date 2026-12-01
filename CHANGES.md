@@ -7,3 +7,6 @@ Files changed: game.html, index.html, play-manifest.webmanifest (play-sw.js, pac
 4. iPhone: manifest standalone, Apple meta + touch icon, iOS-only install steps (game banner + website), hidden when already installed; Android APK card untouched (hidden only for iPhone/iPad).
 
 5. How to Play ghosting fix (found from your screenshots): the overlay faded in with an opacity animation, so the lobby (title, buttons, profile card, ? button) showed through it. Overlay is now solid from the first frame and the lobby/maniac/floating buttons are hidden underneath while it is open (body.h-open).
+
+6. Android app voice: inside the Capacitor app the announcer now uses the native TextToSpeech plugin (WebView speechSynthesis is unreliable there), with the existing online voice as fallback; offline = skipped silently, auto-recovers on reconnect/app resume. Browser voice path unchanged. See ANDROID-TTS-SETUP.md (one build.yml step needed).
+7. +18 phrases now use real player names (not numbers) in logs, captions and announcer; names wrapped in bidi isolates in written text; profile renames apply immediately.

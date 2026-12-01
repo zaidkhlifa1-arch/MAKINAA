@@ -714,16 +714,18 @@ ar:{you:'أنت',logo:'ماكينة',welcome:'مرحبًا بك في ماكين�
  sp13:p=>`${GN(p,'بلغ','بلغت','بلغتَ')}${VS(p)} ثلاث عشرة عملة.`,spWin:p=>p.h?'لقد فزتَ بماكينة.':`${GN(p,'فاز','فازت')} ${N(p)} بماكينة.`,
  spCoin:p=>`${GN(p,'يجمع','تجمع')}${VS(p)} عملة واحدة.`}};
 /* Tounsi m7ar7er +18 = normal Tounsi + the 3 spicy accusation expressions (button, log line, caption) */
-/* player NUMBER (seat position, 1-based; same number on every device in an online match) - never the name */
-const PN=p=>{const i=P.indexOf(p);return (typeof MM!=='undefined'&&MM&&MM.on?mmSrv(i):i)+1};
+/* +18: the REAL player name shown in the game (current profile name for you, bot / online-player name for the others).
+   PNAME = plain text (spoken by the announcer); PNI = the same name wrapped in a bidi isolate for written logs/captions. */
+const PNAME=p=>p.h?((PROF&&PROF.name)||(p.n&&p.n!='You'?p.n:'')||tr('you')):N(p);
+const PNI=p=>'\u2068'+PNAME(p)+'\u2069';
 I18N.tnx=Object.assign({},I18N.tn,{
  accuse:'تحشي فيه!',accuseLie:'تحشي فيه!',
- accLog:(q,c)=>c.h?`لاعب ${PN(q)} قلك تحشي فيه!`:`لاعب ${PN(q)} قال للاعب ${PN(c)} تحشي في!`,
- capAcc:q=>q.h?'تحشي فيه!':`لاعب ${PN(q)}: تحشي فيه!`,
- lieLog:c=>c.h?'هاك طلعت تحشي فيه':`لاعب ${PN(c)} طلع يحشي فيه`,
- capLie:c=>c.h?'هاك طلعت تحشي فيه':`لاعب ${PN(c)} طلع يحشي فيه`,
- spAcc:q=>q.h?'تحشي فيه!':`لاعب ${PN(q)} قال تحشي فيه!`,
- spLie:c=>c.h?'هاك طلعت تحشي فيه':`لاعب ${PN(c)} طلع يحشي فيه`});
+ accLog:(q,c)=>c.h?`${PNI(q)} قلك تحشي فيه!`:`${PNI(q)} قال لـ${PNI(c)} تحشي في!`,
+ capAcc:q=>q.h?'تحشي فيه!':`${PNI(q)}: تحشي فيه!`,
+ lieLog:c=>c.h?'هاك طلعت تحشي فيه':`${PNI(c)} طلع يحشي فيه`,
+ capLie:c=>c.h?'هاك طلعت تحشي فيه':`${PNI(c)} طلع يحشي فيه`,
+ spAcc:(q,c)=>c?(c.h?`${PNAME(q)} قلك تحشي فيه!`:`${PNAME(q)} قال لـ${PNAME(c)} تحشي في!`):(q.h?'تحشي فيه!':`${PNAME(q)} قال تحشي فيه!`),
+ spLie:c=>c.h?'هاك طلعت تحشي فيه':`${PNAME(c)} طلع يحشي فيه`});
 
 function applyLang(){const d=document.documentElement,ar=AR();d.lang=ar?'ar':'en';d.setAttribute('data-lang',LANG);d.dir=ar?'rtl':'ltr';document.title=ar?'ماكينة · MAKINAA':'MAKINAA';const r=$('#rot');if(r)r.innerHTML=tr('rot')}
 const LGB=(c)=>{const x=c?' '+c:'';return `<div class="lrow"><button class="lbt${x}${LANG=='en'?' on':''}" lang="en" dir="ltr" onclick="setLang('en')">English</button><button class="lbt${x}${AR()?' on':''}" lang="ar" dir="rtl" onclick="setLang('ar')">العربية</button><button class="lbt${x}${TN()||LSUB?' on':''}" id="tnb" lang="ar" dir="rtl" onclick="tnMenu()">تونسي</button></div><div class="lrow tsub" ${TN()||LSUB?'':'hidden'}><button class="lbt${x}${LANG=='tn'?' on':''}" lang="en" dir="ltr" onclick="setLang('tn')">Tounsi</button><button class="lbt${x}${LANG=='tnx'?' on':''}" lang="en" dir="ltr" onclick="setLang('tnx')">Tounsi m7ar7er +18 🌶️</button></div>`};
@@ -1357,7 +1359,7 @@ async function lose(p,role,atk){if(!p.a)return;let i;
  if(role)i=p.c.indexOf(role);else if(p.h&&p.c.length>1)i=await ask(tr('sacrifice'),p.c.map(x=>RN(x)));else i=Math.floor(Math.random()*p.c.length);
  const x=p.c.splice(i,1)[0];bomb.push(x);fxq.push(['#p'+P.indexOf(p),'h']);log(tr('loseLog',p,x));setTimeout(()=>deathTxt(p),DUR.boom*.55);await boom('IMG:'+x,tr('capLost',p,x),'#ff2a4a','kill',p,[tr('spLost',p,x),3]);if(!p.c.length)out(p,'whyLast');else cinQ('bomb',p);await CIN.chain}
 function swap(p,i){deck.push(p.c.splice(i,1)[0]);p.c.push(deck.shift())}
-async function chal(c,role,q){log(tr('accLog',q,c));await boom('⚡',tr('capAcc',q),'#ffd24a','acc',q,[tr('spAcc',q),3]);
+async function chal(c,role,q){log(tr('accLog',q,c));await boom('⚡',tr('capAcc',q),'#ffd24a','acc',q,[tr('spAcc',q,c),3]);
  if(c.c.includes(role)){log(tr('honest',c,role));await boom('IMG:'+role,tr('capTruth',c,role),'#4cff7a','truth',c,[tr('spTruth'),3]);if(role!='J')swap(c,c.c.indexOf(role));await lose(q);return true}
  log(tr('lieLog',c));await boom('✖',tr('capLie',c),'#ff2a4a','lie',c,[tr('spLie',c),3]);await lose(c);return false}
 function botAcc(q,c,role){const seen=bomb.filter(x=>x==role).length+q.c.filter(x=>x==role).length;if(seen>=TOT[role])return true;
@@ -1476,32 +1478,49 @@ function pickV(){try{const all=speechSynthesis.getVoices(),ml=all.filter(x=>/Mul
   else{VML=0;const v=all.filter(x=>/^en/i.test(x.lang));VV=v.find(x=>/Daniel|UK English Male|Alex|David|Guy/i.test(x.name))||v[0]||null}}catch(e){}
  if(VV&&(VML||(AR())==/^ar/i.test(VV.lang)))VBAD[LANG]=0;vInfo()}
 const vName=v=>v.name.replace(/^(Microsoft|Google|Apple)\s+/i,'').replace(/\s*Online\s*\(Natural\)/i,'').replace(/\s+-\s+.*$/,'').trim();
-function vOK(){return !!(window.speechSynthesis&&!VBAD[LANG]&&((VV&&(VML||(AR())==/^ar/i.test(VV.lang)))||LANG!='ar'))}
+function vOK(){if(VNAT())return vnAvail();return !!(window.speechSynthesis&&!VBAD[LANG]&&((VV&&(VML||(AR())==/^ar/i.test(VV.lang)))||LANG!='ar'))}
 function vInfo(){const e=$('#vinfo');if(!e)return;let t;
  if(vOK())t=VV&&(VML||(AR())==/^ar/i.test(VV.lang))?tr(VML?'vSame':'vUse',vName(VV)):tr('vUse',AR()?'الجهاز':'Device voice');
  else t=tr('vOnl');
  e.querySelector('span').textContent=t;e.classList.remove('warn')}
 function testVoice(){if(mute){mute=false;const m=$('#mu');if(m)m.textContent='🔊'}SET.voice=true;const c=document.querySelector('input[onchange*="SET.voice"]');if(c)c.checked=true;vstop();VQ=[];VB=0;say(tr('vSample'),3)}
 const VBAD={en:0,ar:0};let VA=null,VD=null;
+/* ===== ANDROID / iOS APP (Capacitor): the WebView's built-in speechSynthesis is unreliable (often no voices, or speak() never starts
+   or ends), so inside the app the announcer uses the native Capacitor TextToSpeech plugin (already in package.json). If the native
+   engine or language is unavailable, the line falls through to the existing online <audio> voice. Browser behaviour is unchanged. ===== */
+const VN={tok:0,bad:0,sup:{}};
+const VNAT=()=>{const C=window.Capacitor;try{return !!(C&&(typeof C.isNativePlatform=='function'?C.isNativePlatform():(typeof C.getPlatform=='function'&&C.getPlatform()!='web')))}catch(e){return false}};
+const vnCall=(m,o)=>{try{const C=window.Capacitor;if(C.nativePromise)return C.nativePromise('TextToSpeech',m,o||{});if(C.Plugins&&C.Plugins.TextToSpeech)return Promise.resolve(C.Plugins.TextToSpeech[m](o||{}))}catch(e){}return Promise.reject(new Error('no-plugin'))};
+function vnAvail(){try{const C=window.Capacitor;return VNAT()&&(!C.isPluginAvailable||C.isPluginAvailable('TextToSpeech'))&&Date.now()>=VN.bad}catch(e){return false}}
+async function vnSpeak(t,done){const lang=AR()?'ar-SA':'en-US',tok=VN.tok;
+ try{if(!(lang in VN.sup)){try{const r=await vnCall('isLanguageSupported',{lang});VN.sup[lang]=!(r&&r.supported===false)}catch(e){VN.sup[lang]=true}}
+  if(!VN.sup[lang])return done(0);
+  await vnCall('speak',{text:t,lang,rate:VOICE_RATE,pitch:.35,volume:1,category:'ambient',queueStrategy:0});
+  if(tok!==VN.tok)return;done(1)}
+ catch(e){if(tok!==VN.tok)return;VN.bad=Date.now()+30000;VN.sup={};done(0)}}
+/* connection / app-resume recovery: forget earlier failures so the voice works again automatically */
+const vReset=()=>{VBAD.en=0;VBAD.ar=0;VN.bad=0;VN.sup={};try{vInfo()}catch(e){}};
+addEventListener('online',vReset);document.addEventListener('visibilitychange',()=>{if(!document.hidden)vReset()});
 if(window.speechSynthesis){pickV();speechSynthesis.onvoiceschanged=pickV}else vInfo();
 /* ONLINE FALLBACK: when the device has no built-in voice for the current language (or the browser has no speech engine at all,
    or it silently fails), the line is spoken through an <audio> element using an online text-to-speech service. Works on any
    device/browser with internet. Short lines are split into chunks of <=170 chars. */
 const VCH=t=>{const o=[];for(const m of (String(t).match(/[^.!?؟،,;:\n]+[.!?؟،,;:\n]*/g)||[String(t)])){let c=m.trim();if(!c)continue;const l=o[o.length-1];if(l&&(l+' '+c).length<=170)o[o.length-1]=l+' '+c;else{while(c.length>170){let k=c.lastIndexOf(' ',170);if(k<40)k=170;o.push(c.slice(0,k));c=c.slice(k).trim()}if(c)o.push(c)}}return o};
 function vAudio(){if(!VA){VA=new Audio();VA.preload='auto'}return VA}
-function vOnline(t,done){const a=vAudio(),parts=VCH(t);let i=0;
+function vOnline(t,done){if(typeof navigator!='undefined'&&navigator.onLine===false){done(0);return}const a=vAudio(),parts=VCH(t);let i=0;
  const stop=ok=>{a.onended=a.onerror=null;done(ok)};
  const next=()=>{if(i>=parts.length)return stop(1);const q=parts[i++];a.onended=next;a.onerror=()=>stop(0);
   a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+(AR()?'ar':'en')+'&q='+encodeURIComponent(q);
   try{a.preservesPitch=false;a.mozPreservesPitch=false;a.webkitPreservesPitch=false}catch(e){}
   a.playbackRate=.9;const p=a.play();if(p&&p.catch)p.catch(()=>stop(0))};
  if(!parts.length)return stop(1);next()}
-function vstop(){try{speechSynthesis.cancel()}catch(e){}try{if(VA){VA.onended=VA.onerror=null;VA.pause()}}catch(e){}if(VD){const g=VD;VD=null;g()}}
+function vstop(){VN.tok++;if(VNAT())vnCall('stop').catch(()=>{});try{speechSynthesis.cancel()}catch(e){}try{if(VA){VA.onended=VA.onerror=null;VA.pause()}}catch(e){}if(VD){const g=VD;VD=null;g()}}
 (function(){const ev=['click','touchend','keydown'],u=()=>{ev.forEach(x=>removeEventListener(x,u,true));try{if(VA)return;const a=vAudio();a.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}};ev.forEach(x=>addEventListener(x,u,true))})();
 function vnext(){if(VB||!VQ.length)return;const it=VQ.shift();VB=1;VP=it.p;let d=0;
  const f=()=>{if(d)return;d=1;VD=null;clearTimeout(VT);VB=0;VP=0;setTimeout(vnext,250)};VD=f;
  const onl=()=>{if(d)return;clearTimeout(VT);VT=setTimeout(vstop,15000);vOnline(it.t,()=>f())};
  const bad=()=>{if(d)return;VBAD[LANG]=1;vInfo();onl()};
+ if(VNAT()){if(vnAvail()){VT=setTimeout(vstop,20000);vnSpeak(it.t,ok=>{if(d)return;if(ok)f();else onl()});return}onl();return}
  if(!vOK()){onl();return}
  try{const u=new SpeechSynthesisUtterance(it.t),t0=Date.now();
   if(VV&&(VML||(AR())==/^ar/i.test(VV.lang))){u.voice=VV;u.lang=VV.lang}else u.lang=AR()?'ar-SA':'en-US';
