@@ -10,3 +10,5 @@ Files changed: game.html, index.html, play-manifest.webmanifest (play-sw.js, pac
 
 6. Android app voice: inside the Capacitor app the announcer now uses the native TextToSpeech plugin (WebView speechSynthesis is unreliable there), with the existing online voice as fallback; offline = skipped silently, auto-recovers on reconnect/app resume. Browser voice path unchanged. See ANDROID-TTS-SETUP.md (one build.yml step needed).
 7. +18 phrases now use real player names (not numbers) in logs, captions and announcer; names wrapped in bidi isolates in written text; profile renames apply immediately.
+
+8. Smoothness: lighter "موت عصبة!" slam (no animated blur/gradients; opacity+transform only), intro without per-letter blur, timer overlay updates DOM only when the second changes, low-effects mode engages at <45fps (was <37) and covers flying cards/maniac glow, layer hints for maniac and flying cards.
